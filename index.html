@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una pequeña sorpresa de Navidad</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; overflow-x: hidden; color: #fff8e9;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(ellipse at top, #285846 0%, #102e29 48%, #091b20 100%);
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; opacity: .8;
+    background-image: radial-gradient(2px 2px at 12% 20%, #fff 50%, transparent 60%),
+      radial-gradient(1px 1px at 75% 18%, #ffe9ae 50%, transparent 60%),
+      radial-gradient(2px 2px at 88% 70%, #fff 50%, transparent 60%),
+      radial-gradient(1px 1px at 25% 78%, #fff 50%, transparent 60%),
+      radial-gradient(1px 1px at 55% 45%, #ffe9ae 50%, transparent 60%);
+  }
+  .wrap { width: min(100%, 520px); text-align: center; position: relative; }
+  .eyebrow { letter-spacing: .22em; text-transform: uppercase; font: 11px Arial, sans-serif; color: #e7c982; }
+  h1 { font-size: clamp(27px, 7vw, 39px); font-weight: 400; margin: 12px 0 8px; }
+  .hint { color: #e8e0cd; font: 14px Arial, sans-serif; margin-bottom: 30px; }
+  .envelope-area { perspective: 1000px; min-height: 290px; display: grid; place-items: center; }
+  .envelope {
+    position: relative; width: min(86vw, 390px); height: 235px; cursor: pointer;
+    border: 1px solid #d9bd7a; border-radius: 5px;
+    background: linear-gradient(145deg, #f1dfb5, #d4b777);
+    box-shadow: 0 22px 55px #0008; transition: transform .35s;
+  }
+  .envelope:hover { transform: translateY(-4px); }
+  .front-left, .front-right, .front-bottom {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .front-left { background: #e7d09e; clip-path: polygon(0 0, 52% 52%, 0 100%); }
+  .front-right { background: #d9bf86; clip-path: polygon(100% 0, 48% 52%, 100% 100%); }
+  .front-bottom { background: #c9a969; clip-path: polygon(0 100%, 50% 43%, 100% 100%); }
+  .flap {
+    position: absolute; inset: 0 0 auto; height: 58%; transform-origin: top;
+    background: linear-gradient(160deg, #f6e7c5, #d9bd7e);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: transform .85s ease; z-index: 4;
+    filter: drop-shadow(0 3px 3px #60451c55);
+  }
+  .seal {
+    position: absolute; z-index: 5; left: 50%; top: 53%; transform: translate(-50%,-50%);
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    color: #fff1ce; background: #9a332d; border: 2px solid #e6c887;
+    box-shadow: 0 3px 9px #56301c66; font-size: 22px; transition: opacity .3s;
+  }
+  .letter {
+    position: absolute; z-index: 2; left: 7%; top: 8%; width: 86%; height: 84%;
+    padding: 20px 18px; color: #31473b; background: #fff8e8;
+    border: 1px solid #d8c89f; box-shadow: 0 3px 12px #4c371c33;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    transition: transform 1s ease .25s, height 1s ease .25s, top 1s ease .25s;
+  }
+  .letter .sprig { color: #a33a32; font-size: 22px; margin-bottom: 7px; }
+  .letter h2 { font-size: 22px; font-weight: 400; margin: 0 0 10px; }
+  .letter p { font: 13px/1.55 Arial, sans-serif; margin: 0; }
+  .opened .flap { transform: rotateX(180deg); z-index: 1; }
+  .opened .seal { opacity: 0; }
+  .opened .letter { transform: translateY(-145px); height: 300px; top: -5%; transition-delay: .45s; }
+  .opened .envelope { cursor: default; }
+  .footer { margin-top: 22px; color: #e7d8b7; font: 12px Arial, sans-serif; }
+  button {
+    margin-top: 22px; border: 1px solid #d9bd7a; border-radius: 30px;
+    padding: 12px 22px; color: #fff5df; background: #9a332d;
+    font: 14px Arial, sans-serif; cursor: pointer;
+  }
+  button:hover { background: #b0443d; }
+  @media (max-width: 390px) {
+    .opened .letter { transform: translateY(-132px); height: 285px; }
+    .letter { padding: 14px 12px; }
+    .letter h2 { font-size: 19px; }
+    .letter p { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="wrap">
+  <div class="eyebrow">Un pequeño detalle para ti</div>
+  <h1>¡Feliz Navidad! ✨</h1>
+  <div class="hint" id="hint">Hay una pequeña felicitación dentro del sobre…</div>
+  <div class="envelope-area">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre">
+      <div class="letter">
+        <div class="sprig">✦ ❄ ✦</div>
+        <h2>¡Feliz Navidad!</h2>
+        <p>
+          Hola 😊<br><br>
+          Espero que tengas una Navidad muy bonita, que la pases súper bien
+          junto a tu familia y que disfrutes mucho estas fechas.
+          Que no te falten las risas, los buenos momentos y muchas razones
+          para sonreír. Te deseo lo mejor y que el próximo año venga lleno
+          de cosas buenas para ti.<br><br>
+          ¡Cuídate mucho y pásala bonito! 🎄
+        </p>
+        <div class="sprig" style="margin-top:12px">❄</div>
+      </div>
+      <div class="front-left"></div><div class="front-right"></div><div class="front-bottom"></div>
+      <div class="flap"></div><div class="seal">✦</div>
+    </div>
+  </div>
+  <button id="openBtn" type="button">Abrir mi felicitación</button>
+  <div class="footer">Con buenos deseos y en plan de amistad. 🎄</div>
+</main>
+<script>
+  const envelope = document.getElementById('envelope');
+  const button = document.getElementById('openBtn');
+  const hint = document.getElementById('hint');
+  function openLetter() {
+    envelope.classList.add('opened');
+    hint.textContent = 'Una felicitación hecha con buenos deseos.';
+    button.textContent = '¡Que tengas una bonita Navidad!';
+    button.disabled = true;
+    button.style.opacity = '.75';
+  }
+  envelope.addEventListener('click', openLetter);
+  envelope.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }});
+  button.addEventListener('click', openLetter);
+</script>
+</body>
+</html>
